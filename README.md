@@ -1,16 +1,67 @@
 # Theo dõi đấu thầu
 
-Ứng dụng nội bộ của Phòng Thầu. Worker ASP.NET Core mặc định quét mỗi 5 phút, lưu phiên bản gói thầu mới vào PostgreSQL, đọc hồ sơ PDF, áp dụng bộ từ khóa có trọng số và gom các gói đạt ngưỡng vào email tổng hợp theo từng người nhận.
+Ứng dụng nội bộ giúp Phòng Đấu thầu tìm gói thầu phù hợp và nhận email tổng hợp theo nhóm từ khóa. Tiến trình nền mặc định quét mỗi 5 phút và lưu lịch sử xử lý trong PostgreSQL.
+
+- **Theo dõi gói thầu** và lưu phiên bản mới khi thông tin thay đổi.
+- **Đọc hồ sơ PDF** bằng Poppler và nhận dạng ký tự (OCR) với Tesseract cho trang scan.
+- **Chấm điểm theo từ khóa** và gửi bản tin tổng hợp cho từng người nhận khi gói thầu đạt ngưỡng.
+
+## Mục lục
+
+- [Kho mã nguồn](#kho-mã-nguồn)
+- [Chạy demo](#chạy-demo)
+- [Triển khai Linux cho Plasma](#triển-khai-linux-cho-plasma)
+- [Kiến trúc và dữ liệu](#kiến-trúc-và-dữ-liệu)
+- [Gửi email qua Microsoft 365](#gửi-email-thật-qua-microsoft-365)
+- [Nguồn DauThau.info API PRO](#nguồn-dauthauinfo-api-pro)
+- [Kết nối trực tiếp cổng Mua sắm công](#kết-nối-trực-tiếp-cổng-mua-sắm-công)
+- [Phát triển và kiểm thử](#phát-triển-và-kiểm-thử)
+
+## Kho mã nguồn
+
+| Thành phần | Công nghệ | Kho mã nguồn |
+| --- | --- | --- |
+| Backend | ASP.NET Core 8, PostgreSQL | [PlasmaMed/dauthau](https://github.com/PlasmaMed/dauthau) |
+| Frontend | React, TypeScript, Vite | [PlasmaMed/dauthau-web](https://github.com/PlasmaMed/dauthau-web) |
 
 ## Chạy demo
 
+### Docker Compose
+
+Docker Compose khởi động giao diện, API, PostgreSQL và hộp thư thử Mailpit. Chuẩn bị mã nguồn của cả hai kho theo cấu trúc dưới đây. Nếu đã có bản clone backend, chỉ cần clone frontend vào thư mục `Dauthau_web` trong kho đó.
+
+```sh
+git clone https://github.com/PlasmaMed/dauthau.git
+cd dauthau
+git clone https://github.com/PlasmaMed/dauthau-web.git Dauthau_web
+docker compose up -d --build
+```
+
+| Kiểm tra | Địa chỉ | Kết quả mong đợi |
+| --- | --- | --- |
+| Giao diện | [127.0.0.1:5080](http://127.0.0.1:5080) | Đăng nhập bằng `admin` và mật khẩu demo `DauThau-demo-2026` |
+| API | [127.0.0.1:5080/health](http://127.0.0.1:5080/health) | Trả về `{"status":"up"}` |
+| Hộp thư thử | [127.0.0.1:8025](http://127.0.0.1:8025) | Nhận một email tổng hợp gồm bốn gói thầu mẫu sau khi quét |
+
+Đặt `DAUTHAU_DEMO_PASSWORD` để đổi mật khẩu demo. Sau khi đăng nhập, chọn **Quét ngay** rồi mở **Lịch sử quét** để xem kết quả. Trong **Gói thầu phù hợp**, `DEMO-260002` minh họa PDF scan có OCR và `DEMO-260003` minh họa PDF có lớp văn bản. Dữ liệu demo dùng mã `DEMO-*` và địa chỉ `example.test`.
+
+Chạy kiểm tra tích hợp từ PowerShell tại thư mục backend. Kết quả thành công bắt đầu bằng `PASS:`.
+
+```powershell
+.\scripts\smoke-demo.ps1
+```
+
+Khi hoàn tất, dừng demo bằng `docker compose down`.
+
 ### Thử giao diện độc lập
 
-Chạy lệnh sau từ PowerShell tại thư mục gốc rồi mở [127.0.0.1:5179](http://127.0.0.1:5179). Chế độ này dùng Node.js và trình duyệt, với cấu hình và lịch sử mô phỏng lưu trong trình duyệt. Có thể thử tìm gói thầu, xem đoạn trích OCR mẫu, chỉnh bộ từ khóa, gán người nhận và dùng **Quét ngay** để đối soát lại dữ liệu mẫu.
+Chế độ này dùng Node.js và lưu cấu hình, lịch sử mô phỏng trong trình duyệt. Có thể thử tìm gói thầu, xem đoạn trích OCR, chỉnh từ khóa, gán người nhận và chạy **Quét ngay** với dữ liệu mẫu.
 
 ```powershell
 powershell.exe -NoProfile -File .\Start-UI-Demo.ps1
 ```
+
+Chạy lệnh từ PowerShell tại thư mục backend có sẵn `Dauthau_web`, rồi mở giao diện demo tại [127.0.0.1:5179](http://127.0.0.1:5179).
 
 ### Windows với bộ công cụ portable
 
@@ -26,25 +77,12 @@ Script sử dụng PostgreSQL, .NET, Node.js, Poppler và Tesseract trong `.tool
 
 Nếu Windows báo `0x800711C7`, kiểm tra `.tooling/local-demo/api.err.log` và sự kiện 3077 trong **CodeIntegrity → Operational**. Smart App Control có thể chặn tệp `DauThau.Api.dll` chưa ký. Trên máy có chính sách này, dùng bản phát hành được ký bằng chứng thư được tin cậy hoặc chạy Docker Compose trên môi trường đã được phê duyệt. [Tài liệu Smart App Control của Microsoft](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
-### Docker Compose
-
-Nếu máy đã có Docker Compose, chạy lệnh sau tại thư mục gốc.
-
-```sh
-docker compose up --build -d
-```
-
-- Giao diện tại [127.0.0.1:5080](http://127.0.0.1:5080). Tài khoản demo là `admin`, mật khẩu mặc định `DauThau-demo-2026`. Đặt `DAUTHAU_DEMO_PASSWORD` để đổi mật khẩu.
-- Email thử nghiệm nằm trong [hộp thư cục bộ](http://127.0.0.1:8025), dùng Mailpit khi chạy Docker Compose. Một email tổng hợp chứa bốn gói thầu của cùng một người nhận.
-- Sau khi đăng nhập, mở **Gói thầu phù hợp** rồi chọn `DEMO-260002` để xem chữ từ trang PDF scan. `DEMO-260003` minh họa PDF văn bản. Dữ liệu demo dùng mã `DEMO-*` và địa chỉ `example.test`.
-- Nhấn **Quét ngay** để kiểm tra chạy lại và mở **Lịch sử quét** để xem số bản ghi đã đọc, số phiên bản mới và số phiên bản khớp.
-
 ## Triển khai Linux cho Plasma
 
 Cấu hình này dùng Docker Compose và Nginx trên cùng máy chủ Linux. Phòng Thầu mở `https://dauthau.plasma.vn` qua HTTPS cổng 443. Reverse proxy chuyển giao diện đến `127.0.0.1:8090` và các đường dẫn `/api/` đến `127.0.0.1:5083`. `https://api-dauthau.plasma.vn` cũng trỏ đến cổng `5083` cho các đường dẫn `/api/` và `/health`. Giao diện gửi yêu cầu API cùng tên miền để phiên đăng nhập dùng cookie hoạt động. Các cổng `8090` và `5083` chỉ nghe trên máy chủ.
 
 1. Trỏ hai bản ghi DNS đến reverse proxy mà Phòng Thầu truy cập được và chuẩn bị chứng chỉ HTTPS cho cả hai tên miền. Nếu dùng DNS nội bộ, kiểm tra bằng máy kết nối mạng công ty hoặc VPN.
-2. Trên server, từ thư mục dự án, tạo `.env.production` từ mẫu dưới đây. Điền hai mật khẩu riêng, dùng giá trị hex từ `openssl rand -hex 32` cho mật khẩu PostgreSQL và mật khẩu quản trị ít nhất 12 ký tự. Có thể để trống Microsoft 365 client secret trong lần kiểm tra giao diện. Khi cấu hình SMTP, nhập client secret trực tiếp trên server.
+2. Trên server, chuẩn bị cả hai kho theo cấu trúc ở phần [Docker Compose](#docker-compose). Từ thư mục backend, tạo `.env.production` theo lệnh dưới đây. Điền hai mật khẩu riêng, dùng giá trị hex từ `openssl rand -hex 32` cho mật khẩu PostgreSQL và mật khẩu quản trị ít nhất 12 ký tự. Có thể để trống Microsoft 365 client secret trong lần kiểm tra giao diện. Khi cấu hình SMTP, nhập client secret trực tiếp trên server.
 
    ```bash
    (umask 077; cp -n .env.production.example .env.production)
@@ -91,7 +129,7 @@ flowchart LR
     O --> DB
 ```
 
-Backend là modular monolith trong [dauthau_api](dauthau_api). Các module Polling, Documents, Matching, Configuration, Notification và Audit chạy cùng tiến trình với Web API. Trong ảnh Docker, ASP.NET Core phục vụ cả ứng dụng React từ [Dauthau_web](Dauthau_web), dùng cùng origin cho giao diện và API.
+Backend là modular monolith trong [dauthau_api](dauthau_api). Các module Polling, Documents, Matching, Configuration, Notification và Audit chạy cùng tiến trình với Web API. Trong Docker image, ASP.NET Core phục vụ ứng dụng React và API trên cùng địa chỉ. [Kho mã frontend](https://github.com/PlasmaMed/dauthau-web)
 
 | Bảng | Vai trò |
 | --- | --- |
@@ -294,7 +332,3 @@ Vite proxy API tới cổng 5080. `npm run build` kiểm tra TypeScript và tạ
 ```
 
 Smoke test kiểm tra PDF văn bản và PDF scan ở trang 2, điều kiện AND/NOT, CRUD từ khóa, phân nhóm email và chạy lại với cùng dữ liệu. Khi tích hợp nguồn thật, kiểm tra thêm phân trang, lỗi HTTP 429/5xx, đổi cấu trúc phản hồi, cập nhật phiên bản, mất kết nối PostgreSQL và đối soát SMTP lỗi. Giám sát các trạng thái `PARTIAL`, `FAILED`, `INTERRUPTED`, `UNCERTAIN` và dung lượng các bảng lưu hồ sơ.
-
-#   d a u t h a u  
- #   d a u t h a u - w e b  
- 
