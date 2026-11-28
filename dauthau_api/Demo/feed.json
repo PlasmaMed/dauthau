@@ -1,0 +1,77 @@
+[
+  {
+    "externalId": "DEMO-260001",
+    "version": "02",
+    "title": "Cung cấp máy chủ và thiết bị lưu trữ tập trung",
+    "noticeNumber": "DEMO-260001-02",
+    "planNumber": "DEMO-KH-260001",
+    "quotationRequestNumber": "DEMO-YCBG-260001",
+    "investor": "Ban Quản lý Chuyển đổi số (demo)",
+    "bidPrice": 4770000000,
+    "currency": "VND",
+    "projectName": "Nâng cấp hạ tầng trung tâm dữ liệu (demo)",
+    "location": "Thành phố Hồ Chí Minh (demo)",
+    "buyer": "Trung tâm Hạ tầng số (demo)",
+    "scope": "Máy chủ, thiết bị lưu trữ và bản quyền quản trị",
+    "description": "Nâng cấp hạ tầng phục vụ vận hành trung tâm dữ liệu.",
+    "publishedAt": "2026-11-19T08:30:00+07:00",
+    "closesAt": "2026-12-02T09:00:00+07:00"
+  },
+  {
+    "externalId": "DEMO-260002",
+    "version": "01",
+    "title": "Cung cấp hàng hóa phục vụ chuyên môn",
+    "noticeNumber": "DEMO-260002-01",
+    "investor": "Bệnh viện Đa khoa Thành phố (demo)",
+    "bidPrice": 2350000000,
+    "currency": "VND",
+    "projectName": "Bổ sung thiết bị phục vụ khám chữa bệnh (demo)",
+    "location": "Thành phố Hồ Chí Minh (demo)",
+    "buyer": "Bệnh viện Đa khoa Thành phố (demo)",
+    "scope": "Chi tiết danh mục tại phụ lục đính kèm.",
+    "description": "Hồ sơ gồm một trang văn bản và một trang scan.",
+    "publishedAt": "2026-11-19T08:15:00+07:00",
+    "closesAt": "2026-12-04T10:15:00+07:00",
+    "attachments": [
+      { "name": "E-HSMT – Danh mục hàng hóa.pdf", "url": "phu-luc-scan.pdf" }
+    ]
+  },
+  {
+    "externalId": "DEMO-260003",
+    "version": "01",
+    "title": "Tăng cường năng lực vận hành hệ thống",
+    "buyer": "Ban Quản lý Dự án Hạ tầng (demo)",
+    "description": "Danh mục và tiêu chuẩn kỹ thuật nằm trong hồ sơ mời thầu.",
+    "publishedAt": "2026-11-19T07:45:00+07:00",
+    "closesAt": "2026-12-07T08:00:00+07:00",
+    "attachments": [
+      { "name": "E-HSMT – Yêu cầu kỹ thuật.pdf", "url": "yeu-cau-ky-thuat.pdf" }
+    ]
+  },
+  {
+    "externalId": "DEMO-260004",
+    "version": "01",
+    "title": "Thanh lý máy chủ đã qua sử dụng",
+    "buyer": "Trung tâm Hành chính (demo)",
+    "scope": "Thanh lý tài sản và thu hồi thiết bị.",
+    "publishedAt": "2026-11-19T07:05:00+07:00"
+  },
+  {
+    "externalId": "DEMO-260005",
+    "version": "01",
+    "title": "Lắp đặt hệ thống camera giám sát",
+    "buyer": "Ban Quản lý Tòa nhà (demo)",
+    "scope": "Tích hợp hệ thống giám sát an ninh.",
+    "publishedAt": "2026-11-19T06:50:00+07:00",
+    "closesAt": "2026-12-01T14:00:00+07:00"
+  },
+  {
+    "externalId": "DEMO-260006",
+    "version": "01",
+    "title": "Cải tạo cảnh quan khuôn viên",
+    "buyer": "Trung tâm Dịch vụ Công ích (demo)",
+    "scope": "Chăm sóc cây xanh và sửa chữa lối đi.",
+    "publishedAt": "2026-11-19T06:30:00+07:00"
+  }
+]
+

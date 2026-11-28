@@ -1,0 +1,12 @@
+.tooling
+.git
+.env
+.env.production
+dauthau_api/appsettings.Microsoft365.json
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/dist-demo
+**/wwwroot
+

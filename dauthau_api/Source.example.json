@@ -1,0 +1,34 @@
+{
+  "Source": {
+    "Mode": "HttpJson",
+    "Endpoint": "https://feed.example.test/tenders",
+    "Method": "GET",
+    "AllowedHosts": [ "feed.example.test", "files.example.test" ],
+    "ItemsPath": "result.items",
+    "NextPath": "result.nextUrl",
+    "MaxPages": 20,
+    "Fields": {
+      "externalId": "notice.code",
+      "version": "notice.version",
+      "title": "title",
+      "noticeNumber": "notice.publicNumber",
+      "planNumber": "plan.publicNumber",
+      "quotationRequestNumber": "quotationRequest.publicNumber",
+      "investor": "investor.name",
+      "bidPrice": "budget.amount",
+      "currency": "budget.currency",
+      "projectName": "project.name",
+      "location": "location.name",
+      "buyer": "buyer.name",
+      "scope": "scope",
+      "description": "description",
+      "publishedAt": "publishedAt",
+      "closesAt": "closesAt",
+      "detailUrl": "url",
+      "attachments": "documents",
+      "attachmentName": "fileName",
+      "attachmentUrl": "downloadUrl"
+    }
+  }
+}
+

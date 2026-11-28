@@ -1,0 +1,44 @@
+# Replace certificate paths with the files used on the Linux server.
+server {
+    listen 443 ssl;
+    server_name dauthau.plasma.vn;
+
+    ssl_certificate /etc/nginx/tls/dauthau.plasma.vn/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/dauthau.plasma.vn/privkey.pem;
+
+    client_max_body_size 2m;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:5083;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8090;
+    }
+}
+
+server {
+    listen 443 ssl;
+    server_name api-dauthau.plasma.vn;
+
+    ssl_certificate /etc/nginx/tls/api-dauthau.plasma.vn/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/api-dauthau.plasma.vn/privkey.pem;
+
+    client_max_body_size 2m;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    location = /health {
+        proxy_pass http://127.0.0.1:5083;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:5083;
+    }
+
+    location / {
+        return 404;
+    }
+}

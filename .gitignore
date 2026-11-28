@@ -1,0 +1,17 @@
+.tooling/
+.env
+.env.production
+/dauthau_api/appsettings.Microsoft365.json
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/dist-demo/
+**/wwwroot/
+
+# Archify ships executable source files in these directories.
+!/.agents/skills/archify/bin/
+!/.agents/skills/archify/modules/code-analysis/bin/
+
+/Dauthau_web/
+/dauthau-release.tar.gz

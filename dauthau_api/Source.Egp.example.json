@@ -1,0 +1,31 @@
+{
+  "Source": {
+    "Mode": "Disabled",
+    "AllowedHosts": [ "muasamcong.mof.gov.vn" ],
+    "Endpoint": "",
+    "Method": "POST",
+    "ItemsPath": "page.content",
+    "Body": "[{\"pageSize\":10,\"pageNumber\":\"{{pageNumber}}\",\"query\":[{\"index\":\"es-contractor-selection\",\"keyWord\":\"\",\"matchType\":\"all-1\",\"matchFields\":[\"notifyNo\",\"bidName\"],\"filters\":[{\"fieldName\":\"type\",\"searchType\":\"in\",\"fieldValues\":[\"es-notify-contractor\"]},{\"fieldName\":\"caseKHKQ\",\"searchType\":\"not_in\",\"fieldValues\":[\"1\"]}]}]}]",
+    "NumberedPagination": {
+      "CurrentPagePath": "page.currentPage",
+      "LastPagePath": "page.last"
+    },
+    "ExpectedItemType": "es-notify-contractor",
+    "DefaultUtcOffsetMinutes": 420,
+    "Fields": {
+      "type": "type",
+      "externalId": "notifyNo",
+      "version": "notifyVersion",
+      "title": "bidName.0",
+      "noticeNumber": "notifyNoStand",
+      "planNumber": "planNo",
+      "quotationRequestNumber": "",
+      "investor": "investorName",
+      "bidPrice": "bidPrice.0",
+      "location": "locations.0.provName",
+      "publishedAt": "publicDate",
+      "closesAt": "bidCloseDate",
+      "detailUrl": ""
+    }
+  }
+}

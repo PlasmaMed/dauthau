@@ -1,0 +1,16 @@
+{
+  "Source": {
+    "Mode": "Disabled",
+    "Mail": {
+      "SenderAddress": "",
+      "SubjectPrefix": "",
+      "ReportLinkText": "Tại đây",
+      "SamplePath": "",
+      "Mailbox": "",
+      "FolderId": "inbox",
+      "TenantId": "",
+      "ClientId": "",
+      "LookbackDays": 2
+    }
+  }
+}

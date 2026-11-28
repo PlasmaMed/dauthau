@@ -1,0 +1,11 @@
+{
+  "Smtp": {
+    "Host": "smtp.office365.com",
+    "Port": 587,
+    "Security": "StartTls",
+    "AuthMode": "Microsoft365",
+    "From": "",
+    "AppBaseUrl": "",
+    "Microsoft365": { "TenantId": "", "ClientId": "" }
+  }
+}

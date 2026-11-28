@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      Source__Mode: "EgpUnifiedFile"
+      Source__ExportPath: "/egp-input/feed.json"
+      Source__AttachmentDirectory: "/egp-input/attachments"
+      Source__AllowedHosts__0: "muasamcong.mof.gov.vn"
+      Polling__Enabled: "true"
+      Polling__ScheduledEnabled: "false"
+      Smtp__AllowedRecipient: "it2@plasma.vn"
+    volumes:
+      - "${DAUTHAU_EGP_INPUT_DIR:?Set DAUTHAU_EGP_INPUT_DIR to the absolute directory containing a fresh feed.json}:/egp-input:ro"

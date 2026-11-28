@@ -1,0 +1,14 @@
+{
+  "Source": {
+    "Mode": "Disabled",
+    "ExportPath": "",
+    "ExportMaxAgeMinutes": 15,
+    "AttachmentDirectory": "",
+    "AllowedHosts": [
+      "muasamcong.mof.gov.vn"
+    ]
+  },
+  "Polling": {
+    "IntervalSeconds": 300
+  }
+}

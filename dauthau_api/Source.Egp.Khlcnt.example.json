@@ -1,0 +1,22 @@
+{
+  "Source": {
+    "Mode": "Disabled",
+    "AllowedHosts": [ "muasamcong.mof.gov.vn" ],
+    "Endpoint": "",
+    "ItemsPath": "page.content",
+    "ExpectedItemType": "es-plan-project-p",
+    "DefaultUtcOffsetMinutes": 420,
+    "Fields": {
+      "type": "type",
+      "externalId": "planNo",
+      "version": "planVersion",
+      "title": "name",
+      "planNumber": "planNoStand",
+      "investor": "investorName",
+      "buyer": "procuringEntityName",
+      "planBudget": "investTotal",
+      "location": "locations.0.provName",
+      "publishedAt": "publicDate"
+    }
+  }
+}

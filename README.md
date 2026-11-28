@@ -296,4 +296,5 @@ Vite proxy API tới cổng 5080. `npm run build` kiểm tra TypeScript và tạ
 Smoke test kiểm tra PDF văn bản và PDF scan ở trang 2, điều kiện AND/NOT, CRUD từ khóa, phân nhóm email và chạy lại với cùng dữ liệu. Khi tích hợp nguồn thật, kiểm tra thêm phân trang, lỗi HTTP 429/5xx, đổi cấu trúc phản hồi, cập nhật phiên bản, mất kết nối PostgreSQL và đối soát SMTP lỗi. Giám sát các trạng thái `PARTIAL`, `FAILED`, `INTERRUPTED`, `UNCERTAIN` và dung lượng các bảng lưu hồ sơ.
 
 #   d a u t h a u  
+ #   d a u t h a u - w e b  
  

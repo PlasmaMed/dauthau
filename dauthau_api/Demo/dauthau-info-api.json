@@ -1,0 +1,33 @@
+{
+  "ListAllTbmt": [
+    {
+      "status": "success",
+      "code": "0000",
+      "current_page": 1,
+      "total_pages": 2,
+      "content": [
+        { "id": 1, "name": "Mua máy chủ lưu trữ", "notify_no": "IB2699999901-01", "bid_solicitor": "Đơn vị thử nghiệm", "public_time": "2026-11-25T08:00:00", "close_time": "2026-12-25T10:00:00+07:00" }
+      ]
+    },
+    {
+      "status": "success",
+      "code": "0000",
+      "current_page": 2,
+      "total_pages": 2,
+      "content": [
+        { "id": 2, "name": "Thanh lý máy chủ cũ", "notify_no": "IB2699999902-00", "bid_solicitor": "Đơn vị thử nghiệm", "public_time": "2026-11-25T08:10:00" }
+      ]
+    }
+  ],
+  "ListAllKhlcnt": [
+    {
+      "status": "success",
+      "code": "0000",
+      "current_page": 1,
+      "total_pages": 1,
+      "content": [
+        { "id": 3, "name": "Kế hoạch mua sắm thiết bị y tế", "notify_no": "PL2699999901-00", "bid_solicitor": "Đơn vị thử nghiệm", "public_time": "2026-11-25T08:20:00" }
+      ]
+    }
+  ]
+}

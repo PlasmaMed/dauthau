@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="8.0.8" />
+    <PackageReference Include="MailKit" Version="5.0.0" />
+    <EmbeddedResource Include="Notification/Assets/plasma-viet-nam.png" LogicalName="DauThau.PlasmaLogo.png" />
+    <EmbeddedResource Include="Notification/Assets/digest-email.html" LogicalName="DauThau.DigestEmail.html" />
+    <EmbeddedResource Include="Notification/Assets/digest-tender.html" LogicalName="DauThau.DigestTender.html" />
+    <Content Update="Demo/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Database/*.sql;Demo/**/*.pdf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+

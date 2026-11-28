@@ -1,0 +1,28 @@
+{
+  "Source": {
+    "Mode": "Disabled",
+    "AllowedHosts": [ "muasamcong.mof.gov.vn" ],
+    "Endpoint": "",
+    "Method": "POST",
+    "ItemsPath": "page.content",
+    "Body": "[{\"pageSize\":10,\"pageNumber\":{{pageNumber}},\"query\":[{\"index\":\"es-contractor-selection\",\"keyWord\":\"\",\"matchType\":\"all-1\",\"matchFields\":[\"notifyNo\",\"name\"],\"filters\":[{\"fieldName\":\"type\",\"searchType\":\"in\",\"fieldValues\":[\"es-ycbg\"]}]}]}]",
+    "NumberedPagination": {
+      "CurrentPagePath": "page.currentPage",
+      "LastPagePath": "page.last"
+    },
+    "ExpectedItemType": "es-ycbg",
+    "AppendVersionToQuotationRequestNumber": true,
+    "DefaultUtcOffsetMinutes": 420,
+    "Fields": {
+      "type": "type",
+      "externalId": "notifyNo",
+      "version": "notifyVersion",
+      "title": "name",
+      "quotationRequestNumber": "notifyNo",
+      "investor": "investorName",
+      "location": "locations.0.provName",
+      "publishedAt": "publicDate",
+      "closesAt": "bidCloseDate"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dauthau
+      POSTGRES_USER: dauthau
+      POSTGRES_PASSWORD: "${DAUTHAU_DB_PASSWORD:?Set DAUTHAU_DB_PASSWORD in .env.production}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dauthau -d dauthau"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__Postgres: >-
+        Host=db;Database=dauthau;Username=dauthau;Password=${DAUTHAU_DB_PASSWORD:?Set DAUTHAU_DB_PASSWORD in .env.production}
+      Admin__Username: "${DAUTHAU_ADMIN_USERNAME:-admin}"
+      Admin__Password: "${DAUTHAU_ADMIN_PASSWORD:?Set DAUTHAU_ADMIN_PASSWORD in .env.production}"
+      Admin__KeyDirectory: "/keys"
+      Source__Mode: "Disabled"
+      Polling__Enabled: "false"
+      Smtp__Host: "smtp.office365.com"
+      Smtp__Port: "587"
+      Smtp__Security: "StartTls"
+      Smtp__AuthMode: "Microsoft365"
+      Smtp__From: "${DAUTHAU_SMTP_FROM:-it2@plasma.vn}"
+      Smtp__AppBaseUrl: "https://dauthau.plasma.vn"
+      Smtp__Microsoft365__TenantId: "${DAUTHAU_M365_TENANT_ID:-}"
+      Smtp__Microsoft365__ClientId: "${DAUTHAU_M365_CLIENT_ID:-}"
+      Smtp__Microsoft365__ClientSecret: "${DAUTHAU_M365_CLIENT_SECRET:-}"
+    ports:
+      - "127.0.0.1:8090:8080"
+      - "127.0.0.1:5083:8080"
+    volumes:
+      - keys:/keys
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  keys:

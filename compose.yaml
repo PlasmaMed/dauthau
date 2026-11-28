@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: dauthau
+      POSTGRES_USER: dauthau
+      POSTGRES_PASSWORD: "dauthau-demo-db"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dauthau -d dauthau"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  mail:
+    image: axllent/mailpit:v1.27.0
+    ports:
+      - "127.0.0.1:8025:8025"
+  app:
+    build: .
+    environment:
+      ConnectionStrings__Postgres: "Host=db;Database=dauthau;Username=dauthau;Password=dauthau-demo-db"
+      Admin__Username: "admin"
+      Admin__Password: "${DAUTHAU_DEMO_PASSWORD:-DauThau-demo-2026}"
+      Admin__KeyDirectory: "/keys"
+      Source__Mode: "Demo"
+      Smtp__Host: "mail"
+      Smtp__Port: "1025"
+      Smtp__StartTls: "false"
+      Smtp__From: "dauthau@example.test"
+      Smtp__AppBaseUrl: "http://127.0.0.1:5080"
+    ports:
+      - "127.0.0.1:5080:8080"
+    volumes:
+      - keys:/keys
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    restart: on-failure
+volumes:
+  pgdata:
+  keys:
+
